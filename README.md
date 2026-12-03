@@ -69,6 +69,27 @@ Cancelling a partially shipped order can break another order for the same produc
 The second order may fail to ship even though its stock was reserved. The
 available stock count may also be too high.
 
+### Example
+
+Start with a product that has **30 units on hand** and **0 reserved**, with no
+other open orders for that product:
+
+1. Create order A for **10 units** and order B for **8 units** of that product.
+   Reserve both orders. Inventory shows **18 reserved** and **12 available**.
+2. Dispatch **4 units** from order A. Inventory now shows **26 on hand**,
+   **14 reserved**, and **12 available**. Order A has **6 units** left to ship.
+3. Click **Cancel remaining units** on order A.
+4. Try to dispatch all **8 units** of order B.
+
+**Expected:** after cancellation, order B still holds its **8 reserved units**,
+so inventory shows **26 on hand**, **8 reserved**, and **18 available**.
+Dispatching order B succeeds.
+
+**Actual:** after cancellation, inventory shows **26 on hand**, only
+**4 reserved**, and **22 available**. Order B still appears reserved, but
+dispatching its 8 units fails with **“There is not enough reserved stock to ship
+these units.”** The available count overstates unallocated stock by **4 units**.
+
 ## Tests
 
 ```bash
