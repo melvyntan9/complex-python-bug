@@ -1,0 +1,16 @@
+{% extends "inventory/base.html" %}
+{% block title %}{{ order.reference }}{% endblock %}
+{% block breadcrumb %}Orders / {{ order.reference }}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'orders' %}">← Back to orders</a>
+<div class="page-heading"><div><div class="eyebrow">ORDER DETAILS</div><h1>{{ order.reference }} <span class="badge {{ order.status }}">{{ order.get_status_display }}</span></h1><p>{{ order.customer }} · Created {{ order.created_at|date:"M j, Y · H:i" }} UTC</p></div><span class="order-total">${{ order.total }} <small>Order value</small></span></div>
+<div class="metrics three"><div class="metric"><span>Ordered units</span><strong>{{ order.quantity }}</strong><small>{{ order.product.name }}</small></div><div class="metric"><span>Shipped units</span><strong>{{ order.shipped }}</strong><small>Dispatched from inventory</small></div><div class="metric"><span>{% if order.status == 'cancelled' %}Cancelled units{% else %}Remaining units{% endif %}</span><strong>{{ order.remaining }}</strong><small>{% if order.status == 'cancelled' %}No further shipments{% else %}Not yet shipped{% endif %}</small></div></div>
+<div class="two-columns">
+  <div class="panel form-panel"><h2>Fulfillment</h2><p class="muted">{{ order.product.sku }} · ${{ order.unit_price }} per unit</p><div class="stock-strip"><span>On hand <strong>{{ order.product.on_hand }}</strong></span><span>Reserved <strong>{{ order.product.reserved }}</strong></span><span>Available <strong>{{ order.product.available }}</strong></span></div>
+    {% if order.status == 'draft' %}<p>Reserve {{ order.quantity }} units to prepare this order for shipping.</p><form method="post" action="{% url 'order_reserve' order.pk %}">{% csrf_token %}<button class="button">Reserve stock</button></form>{% endif %}
+    {% if order.can_ship %}<form method="post" action="{% url 'order_ship' order.pk %}">{% csrf_token %}<div class="field"><label for="{{ ship_form.quantity.id_for_label }}">Units to ship</label>{{ ship_form.quantity }}<small>Up to {{ order.remaining }} units. Partial shipments are welcome.</small></div><button class="button">Dispatch shipment</button></form>{% endif %}
+    {% if order.can_cancel %}<div class="danger-zone"><p>Changed plans? Cancel the unshipped portion of this order.</p><form method="post" action="{% url 'order_cancel' order.pk %}" data-confirm="Cancel the unshipped portion of this order? This cannot be undone.">{% csrf_token %}<button class="button danger secondary">Cancel remaining units</button></form></div>{% else %}<div class="help-card"><strong>This order is closed.</strong><p>{% if order.status == 'shipped' %}All units have been dispatched.{% else %}Unshipped units were cancelled. Existing shipments are retained.{% endif %}</p></div>{% endif %}
+  </div>
+  <div class="panel"><div class="panel-heading"><h2>Order timeline</h2></div>{% include "inventory/_activity_list.html" %}</div>
+</div>
+{% endblock %}

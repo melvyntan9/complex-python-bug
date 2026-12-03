@@ -1,0 +1,8 @@
+{% extends "inventory/base.html" %}
+{% block title %}Inventory{% endblock %}
+{% block breadcrumb %}Inventory{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">CATALOG & STOCK</div><h1>Inventory</h1><p>On hand is physical stock. Available excludes units reserved for orders.</p></div></div>
+<div class="panel"><div class="panel-heading"><h2>All products</h2><span class="muted">{{ products|length }} products · USD prices</span></div>{% include "inventory/_product_table.html" %}</div>
+<div class="help-card"><strong>More stock arriving?</strong><p>Use Receive to record a delivery. Counts update immediately, with a receipt in the activity log.</p></div>
+{% endblock %}

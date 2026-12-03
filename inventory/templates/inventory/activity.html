@@ -1,0 +1,7 @@
+{% extends "inventory/base.html" %}
+{% block title %}Activity{% endblock %}
+{% block breadcrumb %}Activity{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">WORKSPACE HISTORY</div><h1>Activity log</h1><p>The latest 200 order and inventory events, newest first. All times in UTC.</p></div></div>
+<div class="panel"><div class="panel-heading"><h2>Recorded events</h2><span class="muted">Saved with every operation</span></div>{% include "inventory/_activity_list.html" %}</div>
+{% endblock %}

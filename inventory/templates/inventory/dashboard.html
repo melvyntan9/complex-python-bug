@@ -1,0 +1,17 @@
+{% extends "inventory/base.html" %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">YOUR WORKSPACE AT A GLANCE</div><h1>Good things, in stock.</h1><p>Keep inventory moving and every order on track.</p></div><a class="button" href="{% url 'order_create' %}">+ Create order</a></div>
+<div class="metrics">
+  <div class="metric"><span>On-hand units</span><strong>{{ summary.on_hand }}</strong><small>Across {{ summary.products }} catalog products</small></div>
+  <div class="metric"><span>Available to reserve</span><strong>{{ summary.available }}</strong><small>Ready for your next order</small></div>
+  <div class="metric"><span>Reserved units</span><strong>{{ summary.reserved }}</strong><small>Allocated to open orders</small></div>
+  <div class="metric"><span>Open orders</span><strong>{{ summary.open_orders }}</strong><small>Draft, reserved, or in progress</small></div>
+</div>
+<div class="panel"><div class="panel-heading"><div><h2>Inventory snapshot</h2><p>A clear view of what's on the shelf.</p></div><a href="{% url 'products' %}">View inventory →</a></div>{% include "inventory/_product_table.html" %}</div>
+<div class="two-columns">
+  <div class="panel"><div class="panel-heading"><h2>Recent orders</h2><a href="{% url 'orders' %}">View all →</a></div>
+    {% for order in orders %}<a class="order-row" href="{% url 'order_detail' order.pk %}"><div><strong>{{ order.reference }}</strong><small>{{ order.customer }} · {{ order.quantity }} units</small></div><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></a>{% empty %}<div class="empty">No orders yet. Create your first order to get started.</div>{% endfor %}
+  </div>
+  <div class="panel"><div class="panel-heading"><h2>Latest activity</h2><a href="{% url 'activity' %}">View log →</a></div>{% include "inventory/_activity_list.html" %}</div>
+</div>
+{% endblock %}

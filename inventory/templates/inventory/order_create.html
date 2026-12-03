@@ -1,0 +1,9 @@
+{% extends "inventory/base.html" %}
+{% block title %}Create order{% endblock %}
+{% block breadcrumb %}Orders / Create{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'orders' %}">← Back to orders</a>
+<div class="page-heading"><div><div class="eyebrow">A NEW REQUEST</div><h1>Create an order</h1><p>Choose a product and quantity. Stock is allocated when you reserve the order.</p></div></div>
+<div class="form-layout"><form class="panel form-panel" method="post">{% csrf_token %}{% include "inventory/_form.html" %}<div class="form-actions"><button class="button">Create draft order</button><a href="{% url 'orders' %}">Back to orders</a></div></form>
+<div class="help-card"><h2>A simple flow</h2><ol><li><strong>Create</strong> a draft request.</li><li><strong>Reserve</strong> available inventory.</li><li><strong>Ship</strong> some or all units.</li></ol><p>Prices are captured at creation. Each order contains one product. Cancel any unshipped remainder if plans change.</p></div></div>
+{% endblock %}

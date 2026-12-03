@@ -1,0 +1,8 @@
+{% extends "inventory/base.html" %}
+{% block title %}Receive stock{% endblock %}
+{% block breadcrumb %}Inventory / Receive{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'products' %}">← Back to inventory</a>
+<div class="page-heading"><div><div class="eyebrow">INBOUND DELIVERY</div><h1>Receive stock</h1><p>{{ product.name }} · {{ product.sku }}</p></div></div>
+<div class="form-layout"><form class="panel form-panel" method="post">{% csrf_token %}{% include "inventory/_form.html" %}<div class="form-actions"><button class="button">Record receipt</button><a href="{% url 'products' %}">Back to inventory</a></div></form><div class="help-card"><h2>Currently on the shelf</h2><div class="receipt-count">{{ product.on_hand }} <small>units on hand</small></div><p>{{ product.reserved }} reserved · {{ product.available }} available</p><p>Receiving adds physical stock without changing existing reservations.</p></div></div>
+{% endblock %}

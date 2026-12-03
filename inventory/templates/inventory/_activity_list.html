@@ -1,0 +1,3 @@
+<div class="activity-list">{% for event in activities %}
+  <div class="activity-row"><span class="event-dot"></span><div><strong>{{ event.action }}</strong><p>{{ event.description }}</p><small>{{ event.created_at|date:"M j, Y · H:i" }} UTC{% if event.order %} · <a href="{% url 'order_detail' event.order.pk %}">{{ event.order.reference }}</a>{% endif %}</small></div></div>
+{% empty %}<div class="empty">Activity will appear here as you work.</div>{% endfor %}</div>

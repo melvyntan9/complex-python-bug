@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} · Stockroom</title>
+  <link rel="stylesheet" href="{% static 'inventory/app.css' %}">
+  <script src="{% static 'inventory/app.js' %}" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">S</span> Stockroom<span class="brand-dot">.</span></a>
+    <div class="workspace">OPERATIONS WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <a class="{% if section == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>◫</span> Overview</a>
+      <a class="{% if section == 'products' %}active{% endif %}" href="{% url 'products' %}"><span>▦</span> Inventory</a>
+      <a class="{% if section == 'orders' %}active{% endif %}" href="{% url 'orders' %}"><span>▤</span> Orders</a>
+      <a class="{% if section == 'activity' %}active{% endif %}" href="{% url 'activity' %}"><span>◷</span> Activity</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="live-dot"></span> Local workspace<br><small>Single-user · SQLite storage</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>Workspace <span class="slash">/</span> {% block breadcrumb %}Overview{% endblock %}</span><span class="avatar">OP</span></header>
+    <div class="content">
+      {% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+      <footer>STOCKROOM <span>Thoughtful tools for everyday operations.</span></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "inventory/base.html" %}
+{% block title %}Orders{% endblock %}
+{% block breadcrumb %}Orders{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">FULFILLMENT</div><h1>Orders</h1><p>From first request to final dispatch, all in one place.</p></div><a class="button" href="{% url 'order_create' %}">+ Create order</a></div>
+<form class="filter-bar" method="get"><label for="status">Show</label><select name="status" id="status"><option value="">All statuses</option>{% for value, label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="button secondary small">Apply filter</button></form>
+<div class="panel table-scroll"><table><thead><tr><th>Order</th><th>Customer</th><th>Product</th><th class="numeric">Units</th><th class="numeric">Shipped</th><th>Total</th><th>Status</th></tr></thead><tbody>
+{% for order in orders %}<tr><td><a class="strong" href="{% url 'order_detail' order.pk %}">{{ order.reference }}</a><small>{{ order.created_at|date:"M j, Y" }}</small></td><td>{{ order.customer }}</td><td>{{ order.product.name }}</td><td class="numeric">{{ order.quantity }}</td><td class="numeric">{{ order.shipped }}</td><td>${{ order.total }}</td><td><span class="badge {{ order.status }}">{{ order.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="7" class="empty">No orders match this view.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+<div class="table-scroll"><table>
+  <thead><tr><th>Product</th><th>Category</th><th>Price</th><th class="numeric">On hand</th><th class="numeric">Reserved</th><th class="numeric">Available</th><th><span class="sr-only">Actions</span></th></tr></thead>
+  <tbody>{% for product in products %}
+    <tr><td><div class="product-name"><span class="product-icon">{{ product.name|slice:":1" }}</span><div><strong>{{ product.name }}</strong><small>{{ product.sku }}</small></div></div></td><td>{{ product.category }}</td><td>${{ product.price }}</td><td class="numeric">{{ product.on_hand }}</td><td class="numeric muted">{{ product.reserved }}</td><td class="numeric"><span class="stock-count {% if product.available_units < 10 %}low{% endif %}">{{ product.available_units }}</span></td><td><a class="button small secondary" href="{% url 'receive' product.pk %}">+ Receive</a></td></tr>
+  {% empty %}<tr><td colspan="7" class="empty">Your catalog is empty. Run the demo seed command to add products.</td></tr>{% endfor %}</tbody>
+</table></div>
