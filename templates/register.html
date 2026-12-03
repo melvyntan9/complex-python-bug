@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Register</h1>
+  <form method="post" class="form">
+    <label>Username <input type="text" name="username" required></label>
+    <label>Email <input type="email" name="email" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <label>Membership tier
+      <select name="tier">
+        <option value="regular">Regular</option>
+        <option value="premium">Premium</option>
+      </select>
+    </label>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login</a></p>
+{% endblock %}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ShopSphere</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{{ url_for('product.list_products') }}" class="brand">ShopSphere</a>
+    <div class="nav-links">
+      <a href="{{ url_for('product.list_products') }}">Products</a>
+      {% if user %}
+        <a href="{{ url_for('cart.view_cart') }}">Cart</a>
+        <a href="{{ url_for('order.list_orders') }}">Orders</a>
+        <span class="tier-badge tier-{{ user.tier }}">{{ user.tier }}</span>
+        <form action="{{ url_for('auth.logout') }}" method="post" class="inline-form">
+          <button type="submit">Logout ({{ user.username }})</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="flash flash-{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>{{ product.name }}</h1>
+  <p>{{ product.description }}</p>
+  <p class="price">${{ "%.2f"|format(unit_price) }}</p>
+  <p>In stock: {{ product.stock }}</p>
+  {% if user %}
+    <form action="{{ url_for('cart.add_to_cart') }}" method="post" class="inline-form">
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <input type="number" name="quantity" value="1" min="1" class="qty-input">
+      <button type="submit">Add to cart</button>
+    </form>
+  {% else %}
+    <p><a href="{{ url_for('auth.login') }}">Log in</a> to add this to your cart.</p>
+  {% endif %}
+  <p><a href="{{ url_for('product.list_products') }}">&larr; Back to products</a></p>
+{% endblock %}

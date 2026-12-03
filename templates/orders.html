@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Your Orders</h1>
+  {% if orders %}
+    {% for order in orders %}
+      <div class="order-card">
+        <h3>Order #{{ order.id }} &mdash; {{ order.status }}</h3>
+        <p>Placed: {{ order.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+        <ul>
+          {% for item in order.items %}
+            <li>{{ item.quantity }} x {{ item.product.name }} @ ${{ "%.2f"|format(item.price_at_purchase) }} = ${{ "%.2f"|format(item.subtotal) }}</li>
+          {% endfor %}
+        </ul>
+        <p class="total">Total: ${{ "%.2f"|format(order.total_price) }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>You haven't placed any orders yet.</p>
+  {% endif %}
+{% endblock %}
