@@ -8,6 +8,8 @@ follow every operation in an activity timeline. Prices are in USD.
 
 Requires Python 3.10 or newer.
 
+On macOS or Linux:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -17,8 +19,19 @@ python manage.py seed_demo
 DEBUG=1 python manage.py runserver 127.0.0.1:8000
 ```
 
-Open **http://127.0.0.1:8000/**. On Windows, activate with
-`.venv\Scripts\activate` and set `DEBUG=1` in your shell before running the server.
+On Windows, in PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+$env:DEBUG = "1"
+python manage.py runserver 127.0.0.1:8000
+```
+
+Open **http://127.0.0.1:8000/**.
 The seed command is repeatable: existing products, inventory, and orders are retained.
 
 This is a **local, single-user demo**, without login or multi-user access control.
@@ -44,6 +57,17 @@ sessions, not inventory. Store any persistent key outside source control.
 On hand is physical inventory, reserved is allocated stock, and available is
 on hand minus reserved. All successful stock and order changes are saved
 atomically with activity records. Data persists in `db.sqlite3` across restarts.
+
+## Known bug
+
+Cancelling a partially shipped order can break another order for the same product:
+
+1. Reserve stock for two orders of the same product.
+2. Partially ship the first order, then click **Cancel remaining units**.
+3. Try to dispatch the second order.
+
+The second order may fail to ship even though its stock was reserved. The
+available stock count may also be too high.
 
 ## Tests
 
